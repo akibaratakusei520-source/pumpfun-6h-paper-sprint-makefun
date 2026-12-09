@@ -3,12 +3,13 @@
 # PYTHONHASHSEED=0. Paper money only: 10 SOL starting capital, no real funds.
 #
 # Strategy in one line: watch every coin from its CreateEvent, buy a small fixed
-# stake only into clean early surges (creator has not sold, at least three buys
-# from at least two distinct wallets, net inflow positive, price up a little but
-# not already run away, still near its young high), never add to a position, and
-# exit fast on take profit, stop loss, a trailing stop, a short max hold, a
-# creator sell, a single big dump sell, or fading flow. A probe pacer keeps the
-# run above the sprint's 20-coin guardrail with tiny round trips.
+# stake only into clean launches in their first few slots (creator's own buy in
+# the create slot under 1 SOL, at most two distinct non-creator buyers so far so
+# the launch is not a bundled dump in waiting, creator has not sold, real SOL
+# already above 0.3), never add to a position, and exit fast on take profit,
+# stop loss, a trailing stop, a short max hold, a creator sell, a single big
+# dump sell, or fading flow. A probe pacer keeps the run above the sprint's
+# 20-coin guardrail with tiny round trips.
 #
 # Deterministic by construction: no clock, no environment reads, no randomness;
 # every iteration follows the batch stream's insertion order.
